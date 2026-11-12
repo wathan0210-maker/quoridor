@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+hide enum methods
+
+package controller {
+    class QuoridorController {
+    }
+}
+
+package model {
+    package user {
+        class Parametres {
+        }
+    }
+
+    package jeu {
+        class Joueur {
+        }
+
+        class Plateau {
+        }
+    }
+}
+
+package view {
+    package observer {
+        class QuoridorObserver {
+        }
+
+        class DebugQuoridorObserver implements QuoridorObserver {
+        }
+
+        class WindowQuoridorObserver implements QuoridorObserver {
+        }
+    }
+}
+
+package utils {
+    package maths {
+       class Arete {
+       }
+
+       class Graphe {
+       }
+
+       class Sommet {
+       }
+    }
+}
+
+@enduml
