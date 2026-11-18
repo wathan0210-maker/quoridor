@@ -9,16 +9,50 @@ package controller {
 }
 
 package model {
-    package user {
-        class Parametres {
-        }
-    }
-
     package jeu {
-        class Joueur {
+        interface Partie {
+            + {abstract} commencer_partie()
+        }
+
+        class PartieQuoridor implements Partie {
+            - m_nb_murs_place : Integer
+        }
+
+        class PartiePacman implements Partie {
+            - m_nb_gommes_prises : Integer
+            - m_nb_pacman_touche : Integer
+        }
+
+        class Parametres {
+
+        }
+        Parametres "1" *--> "- m_plateau" Plateau
+        Parametres "*" o--> "- m_joueurs" Joueur
+        Parametres "1" *--> "- m_mode_de_jeu" MODEDEJEU
+
+        enum MODEDEJEU {
+            QUORIDOR
+            PACMAN
+        }
+
+        interface Joueur {
+            - m_position : Integer
+            - m_sommets_de_victoire : Integer[*]
+            - m_nb_murs : Integer
+
+            + {abstract} deplacer(destination : Integer)
+        }
+
+        class JoueurHumain implements Joueur {
+
+        }
+
+        class JoueurOrdinateur implements Joueur {
+
         }
 
         class Plateau {
+
         }
     }
 }
@@ -27,26 +61,65 @@ package view {
     package observer {
         class QuoridorObserver {
         }
+    }
 
-        class DebugQuoridorObserver implements QuoridorObserver {
+    package Ecran {
+        class EcranMainMenu extends JFrame {
+            + changeEcran(ecran_panel: JPanel)
+        }
+        EcranMainMenu "1" *--> "- m_ecran_actuel" JPanel
+
+        class EcranDeJeu extends JPanel {
+
+        }
+        
+        class EcranPacman extends EcranDeJeu {
+
         }
 
-        class WindowQuoridorObserver implements QuoridorObserver {
+        class EcranQuoridor extends EcranDeJeu {
+
+        }
+
+        class EcranSettings extends JPanel {
+
         }
     }
 }
 
 package utils {
-    package maths {
-       class Arete {
-       }
+    package Math {
+        class Sommet {
+            - id : Integer
+            + Sommet(id : Integer)
+            + getId() : Integer
+        }
 
-       class Graphe {
-       }
+        class Arete {
+            - a : Sommet
+            - b : Sommet
+            + Arete(a : Sommet, b : Sommet)
+            + getA() : Sommet
+            + getB() : Sommet
+            + autre(s : Sommet) : Sommet
+            + equals(o Object) : boolean
+        }
 
-       class Sommet {
-       }
-    }
+        class Graphe {
+            - m_adjacence : Map<Sommet, List<Arete>>
+            + ajouterSommet(s : Sommet) : boolean
+            + supprimerSommet(s : Sommet)
+            + contient(s : Sommet) : boolean
+            + getSommets() : List<Sommet>
+            + ajouterArete(a : Sommet, b : Sommet) : boolean
+            + supprimerArete(a : Sommet, b : Sommet) : boolean
+            + existeArete(a : Sommet, b : Sommet) : boolean
+            + voisins(s : Sommet) : List<Sommet>
+            + degre(s : Sommet) : Integer
+            + plusCourtChemin(depart : Sommet, arrivee : Sommet) : List<Sommet>
+            + existeChemin(depart : Sommet, arrivee : Sommet) : boolean
+            +{static} creerGrille(taille : Integer) : Graphe
+        }
 }
 
 @enduml
