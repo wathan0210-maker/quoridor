@@ -1,3 +1,5 @@
+package quoridor;
+
 public class Sommet {
 
     private final int id;

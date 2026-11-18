@@ -1,19 +1,21 @@
+package quoridor;
+
 import java.util.*;
 
 public class Graphe {
 
-    private final Map<Sommet, Set<Arete>> m_adjacence = new LinkedHashMap<>();
+    private final Map<Sommet, List<Arete>> m_adjacence = new LinkedHashMap<>();
 
     // --- Sommets ---
 
     public boolean ajouterSommet(Sommet s) {
         if (m_adjacence.containsKey(s)) return false;
-        m_adjacence.put(s, new LinkedHashSet<>());
+        m_adjacence.put(s, new ArrayList<>());
         return true;
     }
 
     public void supprimerSommet(Sommet s) {
-        Set<Arete> aretes = m_adjacence.get(s);
+        List<Arete> aretes = m_adjacence.get(s);
         if (aretes == null) return;
 
         for (Arete e : new ArrayList<>(aretes)) {
@@ -26,17 +28,13 @@ public class Graphe {
         return m_adjacence.containsKey(s);
     }
 
-    public Set<Sommet> getSommets() {
-        return Collections.unmodifiableSet(m_adjacence.keySet());
+    public List<Sommet> getSommets() {
+        return new ArrayList<>(m_adjacence.keySet());
     }
 
     // --- Arêtes ---
 
     public boolean ajouterArete(Sommet a, Sommet b) {
-        return ajouterArete(a, b, 1);
-    }
-
-    public boolean ajouterArete(Sommet a, Sommet b, int poids) {
         if (!contient(a) || !contient(b)) {
             throw new IllegalArgumentException("Sommet absent du graphe");
         }
@@ -44,7 +42,7 @@ public class Graphe {
             throw new IllegalArgumentException("Les boucles ne sont pas autorisées");
         }
         Arete e = new Arete(a, b);
-        if (m_adjacence.get(a).contains(e)) return false;
+        if (m_adjacence.get(a).contains(e)) return false; // List.contains utilise equals
         m_adjacence.get(a).add(e);
         m_adjacence.get(b).add(e);
         return true;
@@ -62,9 +60,14 @@ public class Graphe {
         return contient(a) && m_adjacence.get(a).contains(new Arete(a, b));
     }
 
-    public Set<Arete> getAretes() {
-        Set<Arete> toutes = new LinkedHashSet<>();
-        for (Set<Arete> s : m_adjacence.values()) toutes.addAll(s);
+    /** Chaque arête est stockée dans les listes de ses deux extrémités : on ne la prend que côté A. */
+    public List<Arete> getAretes() {
+        List<Arete> toutes = new ArrayList<>();
+        for (Map.Entry<Sommet, List<Arete>> entry : m_adjacence.entrySet()) {
+            for (Arete e : entry.getValue()) {
+                if (e.getA().equals(entry.getKey())) toutes.add(e);
+            }
+        }
         return toutes;
     }
 
@@ -72,14 +75,14 @@ public class Graphe {
 
     public List<Sommet> voisins(Sommet s) {
         List<Sommet> res = new ArrayList<>();
-        for (Arete e : m_adjacence.getOrDefault(s, Set.of())) {
+        for (Arete e : m_adjacence.getOrDefault(s, List.of())) {
             res.add(e.autre(s));
         }
         return res;
     }
 
     public int degre(Sommet s) {
-        return m_adjacence.getOrDefault(s, Set.of()).size();
+        return m_adjacence.getOrDefault(s, List.of()).size();
     }
 
     // --- Parcours ---
@@ -117,9 +120,8 @@ public class Graphe {
         return !plusCourtChemin(depart, arrivee).isEmpty();
     }
 
-    // --- Utilitaire : grille (utile pour un plateau) ---
+    // --- Utilitaire : grille ---
 
-    /** Grille taille x taille, sommet d'id = ligne * taille + colonne, voisins haut/bas/gauche/droite. */
     public static Graphe creerGrille(int taille) {
         Graphe g = new Graphe();
         for (int i = 0; i < taille * taille; i++) {
@@ -138,8 +140,8 @@ public class Graphe {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        for (Map.Entry<Sommet, Set<Arete>> entry : m_adjacence.entrySet()) {
-            sb.append(entry.getKey()).append(" -> ").append(voisins(entry.getKey())).append('\n');
+        for (Sommet s : m_adjacence.keySet()) {
+            sb.append(s).append(" -> ").append(voisins(s)).append('\n');
         }
         return sb.toString();
     }

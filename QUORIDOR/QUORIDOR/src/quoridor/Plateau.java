@@ -1,3 +1,5 @@
+package quoridor;
+
 import java.util.function.Predicate;
 
 public class Plateau {

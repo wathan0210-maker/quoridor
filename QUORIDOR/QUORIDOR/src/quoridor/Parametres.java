@@ -1,3 +1,5 @@
+package quoridor;
+
 public class Parametres {
 
     public enum ModeDeJeu { CLASSIQUE, PAC_MAN }

@@ -1,3 +1,5 @@
+package quoridor;
+
 public class Arete {
 
     private final Sommet a;
