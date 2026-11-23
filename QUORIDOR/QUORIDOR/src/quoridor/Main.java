@@ -1,5 +1,8 @@
 package quoridor;
 
+import quoridor.model.jeu.Parametres;
+import quoridor.model.jeu.Plateau;
+
 public class Main {
 
     public static void main(String[] args) {

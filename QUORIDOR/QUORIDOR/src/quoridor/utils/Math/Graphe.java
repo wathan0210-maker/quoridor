@@ -1,4 +1,4 @@
-package quoridor;
+package quoridor.utils.Math;
 
 import java.util.*;
 
@@ -135,14 +135,5 @@ public class Graphe {
             }
         }
         return g;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        for (Sommet s : m_adjacence.keySet()) {
-            sb.append(s).append(" -> ").append(voisins(s)).append('\n');
-        }
-        return sb.toString();
     }
 }

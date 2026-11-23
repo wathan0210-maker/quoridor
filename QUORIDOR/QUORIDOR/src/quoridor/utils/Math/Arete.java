@@ -1,4 +1,4 @@
-package quoridor;
+package quoridor.utils.Math;
 
 public class Arete {
 
@@ -26,10 +26,4 @@ public class Arete {
         if (!(o instanceof Arete e)) return false;
         return (a.equals(e.a) && b.equals(e.b)) || (a.equals(e.b) && b.equals(e.a));
     }
-
-    @Override
-    public int hashCode() { return a.hashCode() + b.hashCode(); }
-
-    @Override
-    public String toString() { return a + " -- " + b; }
 }
