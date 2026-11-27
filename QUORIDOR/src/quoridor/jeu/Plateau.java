@@ -1,4 +1,7 @@
-package quoridor;
+package quoridor.jeu;
+
+import quoridor.utils.Math.Graphe;
+import quoridor.utils.Math.Sommet;
 
 import java.util.function.Predicate;
 

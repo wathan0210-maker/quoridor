@@ -1,7 +1,7 @@
 package quoridor.joueurs;
 
-import quoridor.Graphe;
-import quoridor.Sommet;
+import quoridor.utils.Math.Graphe;
+import quoridor.utils.Math.Sommet;
 
 public abstract class Joueur {
 
