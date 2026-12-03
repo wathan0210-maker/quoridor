@@ -4,6 +4,8 @@ import quoridor.model.jeu.Parametres;
 import quoridor.model.jeu.Partie;
 import quoridor.view.Ecran.EcranMainMenu;
 
+import javax.swing.*;
+
 /**
  * Reçoit les actions de la vue et les traduit en actions sur le modèle.
  * Crée la bonne sous-classe de Partie (PartieQuoridor ou PartiePacman) selon les paramètres.
@@ -11,15 +13,14 @@ import quoridor.view.Ecran.EcranMainMenu;
 public class QuoridorController {
 
     private Partie m_partie;            // null tant qu'aucune partie n'est lancée
-    private EcranMainMenu m_fenetre;
+    private JFrame m_fenetre;
 
     public QuoridorController() {
-        // TODO
     }
 
     /** Relie le contrôleur à la fenêtre principale (appelé depuis Main). */
-    public void setFenetre(EcranMainMenu fenetre) {
-        // TODO
+    public void setFenetre(JFrame fenetre) {
+        m_fenetre = fenetre;
     }
 
     /**

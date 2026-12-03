@@ -70,6 +70,8 @@ package model
             + poserMur(ligne : Integer, colonne : Integer, horizontal : Boolean) : Boolean
             + getJoueurCourant() : Joueur
             + estTerminee() : Boolean
+            + deplacer(destination : Integer)
+            + utiliserMur()
             # terminerTour()
             # {abstract} actionsFinDeTour()
             # {abstract} verifierFinDePartie() : Boolean
@@ -103,8 +105,6 @@ package model
             - m_nb_murs_places : Integer
             - m_nb_deplacements : Integer
             + <<create>> Joueur(nom : String, position : Integer, victoire : Integer[*], nbMurs : Integer)
-            + deplacer(destination : Integer)
-            + utiliserMur()
             + peutPoserMur() : Boolean
             + aGagne() : Boolean
             + getPosition() : Integer
